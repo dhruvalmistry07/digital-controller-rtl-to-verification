@@ -4,6 +4,7 @@
 
 <br/>
 
+
 <b>A four-input digital controller taken step by step from logic specification to Verilog RTL to simulation-based verification, with every stage documented, validated and reproducible.</b>
 
 <br/><br/>
