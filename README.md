@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Digital Controller from logic specification to RTL to verification, by Dhruval Mistry" width="100%"/>
+<img src="https://raw.githubusercontent.com/dhruvalmistry07/digital-controller-rtl-to-verification/main/assets/banner.svg" alt="Digital Controller from logic specification to RTL to verification, by Dhruval Mistry" width="100%"/>
 
 <br/>
 
@@ -8,16 +8,19 @@
 
 <br/><br/>
 
-![Specification](https://img.shields.io/badge/Specification-Complete-34D399?style=for-the-badge)
-![RTL](https://img.shields.io/badge/Verilog_RTL-Planned-F59E0B?style=for-the-badge)
-![Verification](https://img.shields.io/badge/Verification-Planned-F59E0B?style=for-the-badge)
-![Validation](https://img.shields.io/badge/Spec_Validation-5_of_5_passed-34D399?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3-3B82F6?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-FF3B4E?style=for-the-badge)
-
+<img src="https://img.shields.io/badge/HDL-VERILOG-FF3B4E?labelColor=111827&style=for-the-badge" alt="HDL Verilog"/>
+<img src="https://img.shields.io/badge/DOMAIN-DIGITAL_VLSI-FF3B4E?labelColor=111827&style=for-the-badge" alt="Domain Digital VLSI"/>
+<img src="https://img.shields.io/badge/SCRIPTING-PYTHON_3-FF3B4E?labelColor=111827&style=for-the-badge" alt="Scripting Python 3"/>
+<img src="https://img.shields.io/badge/FLOW-SPEC_%E2%86%92_RTL_%E2%86%92_VERIFY-FF3B4E?labelColor=111827&style=for-the-badge" alt="Design flow"/>
+<br/>
+<img src="https://img.shields.io/badge/Inputs-4_single--bit-FF3B4E?labelColor=111827&style=flat" alt="Inputs"/>
+<img src="https://img.shields.io/badge/Outputs-1-FF3B4E?labelColor=111827&style=flat" alt="Outputs"/>
+<img src="https://img.shields.io/badge/Design-Combinational-FF3B4E?labelColor=111827&style=flat" alt="Design Combinational"/>
+<img src="https://img.shields.io/badge/Spec_Validation-5_of_5_passed-FF3B4E?labelColor=111827&style=flat" alt="Spec validation"/>
+<img src="https://img.shields.io/badge/License-MIT-FF3B4E?labelColor=111827&style=flat" alt="License MIT"/>
 <br/>
 
-[Overview](#overview) | [Project Stages](#project-stages) | [Controller Summary](#controller-summary) | [Design Flow](#design-flow) | [Specification Results](#specification-results) | [Repository Structure](#repository-structure) | [Getting Started](#getting-started) | [Tools](#tools-and-technologies) | [Roadmap](#roadmap) | [FAQ](#faq) | [Author](#author)
+[Overview](#overview) | [At a Glance](#at-a-glance) | [Background](#background) | [Function](#function) | [Architecture](#architecture) | [Functional Description](#functional-description) | [Interface](#interface) | [How It Works](#how-it-works) | [Getting Started](#getting-started) | [Verification](#verification) | [Applications](#applications) | [Roadmap](#roadmap) | [FAQ](#faq) | [License](#license)
 
 </div>
 
@@ -25,41 +28,68 @@
 
 ## Overview
 
-This project builds a small digital controller the way a real design block is built: first define exactly what it must do, then implement it in RTL, then prove with simulation that the implementation matches the definition.
+This project builds a small digital controller the way a real design block is built: define exactly what it must do, implement it in Verilog RTL, then prove with simulation that the implementation matches the definition.
 
-The controller has four single-bit inputs (reset, enable, input_a, input_b) and one single-bit output. A reference table of expected outputs covers all 16 input combinations. Each stage of the project lives in its own folder with its own documentation, so a reviewer can read, run and check one stage without needing the others.
+The controller has four single-bit inputs (`reset`, `enable`, `input_a`, `input_b`) and one single-bit output. A reference table covers all 16 input combinations, and every later stage is checked against it. Each stage lives in its own folder with its own documentation, so a reviewer can read, run and check one stage without needing the others.
 
 All data in the project is synthetic. No credentials, personal information or production systems are involved.
 
-## Project Stages
+## At a Glance
+
+| Item | Detail |
+|---|---|
+| Design | Four-input combinational controller |
+| Inputs | `reset`, `enable`, `input_a`, `input_b` (1 bit each) |
+| Output | `output` (1 bit) |
+| Function | `output = (NOT reset) AND enable AND input_a AND input_b` |
+| Input space | 16 combinations, all covered exactly once |
+| Minterms with output = 1 | m(7) only |
+| Reset | Active-high, highest priority |
+| Specification validation | 5 of 5 cases passed |
+| Language | Verilog HDL (RTL stage planned), Python 3 (specification stage) |
+| License | MIT |
+
+### Project status
 
 | Stage | Folder | Status | What it contains |
 |---|---|---|---|
 | Logic specification | [specification](specification/) | Complete | Truth table, Boolean derivation, Karnaugh map, clock and reset assumptions, validation evidence, reproducible scripts |
 | Verilog RTL | [rtl](rtl/) | Planned | Synthesizable Verilog module that implements the specified function |
-| Verification | [verification](verification/) | Planned | Self-checking testbench, simulation results and pass or fail report against the specification |
+| Verification | [verification](verification/) | Planned | Self-checking testbench, simulation results and pass or fail report |
 
-The status column is kept up to date as each stage is added. Nothing is marked complete until its evidence is in the repository.
+Nothing is marked complete until its evidence is in the repository.
 
-## Controller Summary
+## Background
 
-| Signal | Direction | Width | Description |
-|---|---|---|---|
-| reset | Input | 1 bit | Active-high reset, highest priority, forces the output to 0 |
-| enable | Input | 1 bit | Gates the function: output is 0 whenever enable is 0 |
-| input_a | Input | 1 bit | Data input a |
-| input_b | Input | 1 bit | Data input b |
-| output | Output | 1 bit | 1 only when reset = 0, enable = 1, input_a = 1 and input_b = 1 |
+Real design blocks start from a written specification, not from code. Without one, RTL can only be checked against itself. Here the specification stage produces a complete truth table plus documented assumptions, and those become the independent reference that the testbench compares the RTL against.
 
-Specified function:
+The function itself is deliberately small so that the flow is the focus: a reset that overrides everything, an enable that gates the data inputs, and two data inputs that must both be high. That is the same pattern found in many control paths, where a block must stay quiet during reset, wait for enable, and act only when its conditions are all true.
+
+## Function
+
+| reset | enable | input_a | input_b | output |
+|:-:|:-:|:-:|:-:|:-:|
+| 1 | x | x | x | 0 |
+| 0 | 0 | x | x | 0 |
+| 0 | 1 | 0 | x | 0 |
+| 0 | 1 | x | 0 | 0 |
+| 0 | 1 | 1 | 1 | **1** |
+
+`x` means don't care. The full 16-row table is in [specification/data/working/truth_table.md](specification/data/working/truth_table.md).
+
+## Architecture
+
+The function is a single four-input AND gate with the reset input inverted. There is no clock and no internal state.
 
 ```
-output = (NOT reset) AND enable AND input_a AND input_b
+ reset   ----[NOT]----+
+ enable  --------------+
+                       +---[ AND4 ]---> output
+ input_a --------------+
+ input_b --------------+
 ```
 
-The function is combinational: it needs no clock and holds no state. Missing or out-of-range input values are reported as invalid and never replaced with a default.
-
-## Design Flow
+Each stage takes the previous stage as its reference:
 
 ```
   specification/            rtl/                    verification/
@@ -73,28 +103,63 @@ The function is combinational: it needs no clock and holds no state. Missing or 
    complete                   planned                  planned
 ```
 
-Each stage takes the previous stage as its reference. The truth table from the specification stage is the single source of truth for the later stages.
+## Functional Description
 
-## Specification Results
+- **Reset priority:** when `reset = 1` the output is 0, whatever the other inputs are.
+- **Enable gating:** when `enable = 0` the output is 0.
+- **Data condition:** with reset low and enable high, the output is 1 only if both `input_a` and `input_b` are 1.
+- **No state:** the output depends only on the present input values. No clock, no setup or hold timing.
+- **Bad data:** in the specification model, a missing input or a value other than 0 or 1 is reported as invalid and never replaced with a default.
 
-| Item | Result |
-|---|---|
-| Input combinations covered | 16 of 16, each exactly once |
-| Minterms with output = 1 | m(7) only: reset 0, enable 1, input_a 1, input_b 1 |
-| Model versus supplied expected output | 16 of 16 rows match, 0 mismatches |
-| Reset behaviour | Active-high, overrides all other inputs |
-| Validation cases | 5 of 5 passed: normal, missing input, constraint violation, reset priority, full regression |
+## Interface
 
-Full details, the Karnaugh map, the timing view of all 16 rows and every assumption are in [specification/README.md](specification/README.md).
+| Signal | Direction | Width | Description |
+|---|---|---|---|
+| `reset` | Input | 1 bit | Active-high reset, highest priority, forces the output to 0 |
+| `enable` | Input | 1 bit | Gates the function: output is 0 whenever enable is 0 |
+| `input_a` | Input | 1 bit | Data input a |
+| `input_b` | Input | 1 bit | Data input b |
+| `output` | Output | 1 bit | 1 only when reset = 0, enable = 1, input_a = 1 and input_b = 1 |
 
-## Repository Structure
+## How It Works
+
+1. **Read the data.** `src/build_truth_table.py` reads the untouched `practice-data.csv` and checks that it holds 16 records covering every input combination once.
+2. **Model the logic.** `src/spec_model.py` is the reference model of the equation, with explicit rules for missing and out-of-range values.
+3. **Compare.** The model output is compared with the supplied expected output for every row. Result: 16 of 16 match.
+4. **Validate.** `src/run_validation.py` runs five validation cases (normal input, missing input, constraint violation, reset priority, full regression) and writes the results and a run log to `specification/validation/`.
+5. **Carry forward.** The truth table is the single source of truth for the RTL and verification stages.
+
+Every assumption behind these steps is listed in [specification/docs/ASSUMPTIONS.md](specification/docs/ASSUMPTIONS.md).
+
+## Getting Started
+
+Requirements for the specification stage: Python 3.8 or newer, no extra packages.
+
+```bash
+git clone https://github.com/dhruvalmistry07/digital-controller-rtl-to-verification.git
+cd digital-controller-rtl-to-verification/specification
+bash run_all.sh
+```
+
+Expected result:
+
+```
+model vs expected     : 0 mismatches
+...
+SUMMARY: 5 of 5 validation cases passed
+```
+
+Only the optional graphics step of `run_all.sh` needs the `fonttools` package and the Inter font. The finished SVG files are already included.
+
+### Repository structure
 
 ```
 digital-controller-rtl-to-verification/
 |-- README.md                  project overview (this file)
 |-- LICENSE                    MIT license
 |-- assets/
-|   `-- banner.svg             animated project banner
+|   |-- banner.svg             project banner
+|   `-- footer.svg             footer graphic
 |-- specification/             stage 1: logic specification (complete)
 |   |-- README.md
 |   |-- run_all.sh
@@ -112,25 +177,25 @@ digital-controller-rtl-to-verification/
     `-- README.md
 ```
 
-## Getting Started
+## Verification
 
-Requirements for the specification stage: Python 3.8 or newer, no extra packages.
+| Item | Result |
+|---|---|
+| Input combinations covered | 16 of 16, each exactly once |
+| Model versus supplied expected output | 16 of 16 rows match, 0 mismatches |
+| Validation cases | 5 of 5 passed: normal, missing input, constraint violation, reset priority, full regression |
+| Evidence | `specification/validation/validation-results.csv` and `validation/evidence/validation-run.log` |
 
-```bash
-git clone https://github.com/dhruvalmistry2007/digital-controller-rtl-to-verification.git
-cd digital-controller-rtl-to-verification/specification
-bash run_all.sh
-```
+RTL verification is planned: a self-checking testbench will apply all 16 combinations to the Verilog module, compare each output with the truth table and report pass or fail, with a simulation log and waveform stored in [verification](verification/). Synthesis is not part of the current scope.
 
-Expected result:
+## Applications
 
-```
-model vs expected     : 0 mismatches
-...
-SUMMARY: 5 of 5 validation cases passed
-```
+The same reset, enable and data-condition pattern appears in:
 
-Only the optional graphics step of run_all.sh needs the fonttools package and the Inter font. The finished SVG files are already included.
+- Control-path gating, where an action fires only when all conditions hold
+- Enable and reset logic around registers and FSM outputs
+- Interlock and permission checks
+- A small, fully checkable example for learning the specification to RTL to verification flow
 
 ## Tools and Technologies
 
@@ -148,9 +213,9 @@ Tools listed as planned are not yet used in this repository.
 
 ## Roadmap
 
-1. Specification: truth table, assumptions and validation. Complete.
-2. RTL: write a Verilog module for the specified function and document its port list, reset behaviour and coding choices.
-3. Verification: write a self-checking testbench that reads the 16-row truth table, applies every combination, compares the RTL output and reports pass or fail. Record simulation results and waveforms.
+1. Specification: truth table, assumptions and validation. **Complete.**
+2. RTL: Verilog module with a documented port list, reset behaviour and coding choices.
+3. Verification: self-checking testbench that reads the 16-row truth table, applies every combination and reports pass or fail, with simulation results and waveforms.
 4. Optional extensions: assertions for reset priority and enable gating, a registered-output variant, a parameterised N-input version.
 
 ## FAQ
@@ -162,10 +227,10 @@ The three stages describe one design block. Keeping them together shows the full
 RTL without a written specification can only be checked against itself. A truth table and documented assumptions give the testbench something independent to compare with.
 
 **Is the controller sequential?**
-No. The supplied data has no clock and each record is a stable input combination, so the function is treated as combinational. The reasoning is in specification/docs/ASSUMPTIONS.md.
+No. The supplied data has no clock and each record is a stable input combination, so the function is treated as combinational. The reasoning is in [specification/docs/ASSUMPTIONS.md](specification/docs/ASSUMPTIONS.md).
 
 **Where is the evidence that the specification is correct?**
-In specification/validation/: the filled validation table, and a log of the run that produced it. Every result can be regenerated with one command.
+In `specification/validation/`: the filled validation table and a log of the run that produced it. Every result can be regenerated with one command.
 
 ## License
 
@@ -179,10 +244,10 @@ Released under the MIT License. See the [LICENSE](LICENSE) file.
 
 Digital VLSI Engineer
 
-<a href="https://github.com/dhruvalmistry07"><img src="https://img.shields.io/badge/GITHUB-DHRUVALMISTRY07-FF3B4E?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile of Dhruval Mistry"/></a>
+<a href="https://github.com/dhruvalmistry07"><img src="https://img.shields.io/badge/GITHUB-DHRUVALMISTRY07-FF3B4E?labelColor=111827&style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile of Dhruval Mistry"/></a>
 
 <br/><br/>
 
-<img src="assets/footer.svg" alt="" width="100%"/>
+<img src="https://raw.githubusercontent.com/dhruvalmistry07/digital-controller-rtl-to-verification/main/assets/footer.svg" alt="" width="100%"/>
 
 </div>
