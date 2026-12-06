@@ -1,6 +1,0 @@
-T01 | Normal input             | reset=0 enable=1 input_a=1 input_b=1 | expected: status=OK output=1 | observed: status=OK output=1 | PASS
-T02 | Missing or empty input   | reset=0 enable=1 input_a=1 input_b= | expected: status=INVALID reason=MISSING_INPUT:input_b | observed: status=INVALID reason=MISSING_INPUT:input_b | PASS
-T03 | Constraint violation     | reset=0 enable=1 input_a=2 input_b=1 | expected: status=INVALID reason=OUT_OF_RANGE:input_a=2 | observed: status=INVALID reason=OUT_OF_RANGE:input_a=2 | PASS
-T04 | Reset priority           | reset=1 enable=1 input_a=1 input_b=1 | expected: status=OK output=0 | observed: status=OK output=0 | PASS
-T05 | Full regression          | all 16 records | expected: 16 of 16 rows match | observed: 16 of 16 rows match | PASS
-SUMMARY: 5 of 5 validation cases passed

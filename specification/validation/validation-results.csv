@@ -1,6 +1,0 @@
-test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input,status=OK output=1,status=OK output=1,PASS,src/run_validation.py ran model on [reset=0 enable=1 input_a=1 input_b=1] -> status=OK output=1; practice-data.csv row T08 lists expected_output=1
-T02,Missing or empty input,status=INVALID reason=MISSING_INPUT:input_b,status=INVALID reason=MISSING_INPUT:input_b,PASS,src/run_validation.py ran model on [reset=0 enable=1 input_a=1 input_b=<empty>] -> status=INVALID reason=MISSING_INPUT:input_b; blank input_b was not replaced by a default value
-T03,Constraint violation,status=INVALID reason=OUT_OF_RANGE:input_a=2,status=INVALID reason=OUT_OF_RANGE:input_a=2,PASS,src/run_validation.py ran model on [reset=0 enable=1 input_a=2 input_b=1] -> status=INVALID reason=OUT_OF_RANGE:input_a=2; input_a=2 is outside the documented 0 or 1 range
-T04,Reset priority,status=OK output=0,status=OK output=0,PASS,src/run_validation.py ran model on [reset=1 enable=1 input_a=1 input_b=1] -> status=OK output=0; practice-data.csv row T16 lists expected_output=0
-T05,Full regression on practice-data.csv,16 of 16 rows match,16 of 16 rows match,PASS,model output compared with expected_output for every record; mismatching case_ids: none
