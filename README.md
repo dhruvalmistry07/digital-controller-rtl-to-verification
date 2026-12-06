@@ -179,7 +179,7 @@ Released under the MIT License. See the [LICENSE](LICENSE) file.
 
 Digital VLSI Engineer
 
-<a href="https://github.com/dhruvalmistry07"><img src="https://img.shields.io/badge/GITHUB-DHRUVALMISTRY2007-FF3B4E?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile of Dhruval Mistry"/></a>
+<a href="https://github.com/dhruvalmistry07"><img src="https://img.shields.io/badge/GITHUB-DHRUVALMISTRY07-FF3B4E?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile of Dhruval Mistry"/></a>
 
 <br/><br/>
 
