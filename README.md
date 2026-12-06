@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/dhruvalmistry07/digital-controller-rtl-to-verification/main/assets/banner.svg" alt="Digital Controller from logic specification to RTL to verification, by Dhruval Mistry" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=260&color=0:060001,50:FF1744,100:220512&text=Digital%20Controller&fontColor=FFFFFF&fontSize=52&fontAlignY=38&desc=Logic%20Specification%20%E2%86%92%20Verilog%20RTL%20%E2%86%92%20Verification&descSize=20&descAlignY=58&animation=fadeIn" alt="Digital Controller from logic specification to RTL to verification, by Dhruval Mistry" width="100%"/>
 
 <br/>
 
@@ -157,9 +157,6 @@ Only the optional graphics step of `run_all.sh` needs the `fonttools` package an
 digital-controller-rtl-to-verification/
 |-- README.md                  project overview (this file)
 |-- LICENSE                    MIT license
-|-- assets/
-|   |-- banner.svg             project banner
-|   `-- footer.svg             footer graphic
 |-- specification/             stage 1: logic specification (complete)
 |   |-- README.md
 |   |-- run_all.sh
@@ -248,6 +245,6 @@ Digital VLSI Engineer
 
 <br/><br/>
 
-<img src="https://raw.githubusercontent.com/dhruvalmistry07/digital-controller-rtl-to-verification/main/assets/footer.svg" alt="" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=140&color=0:220512,50:FF1744,100:060001" alt="" width="100%"/>
 
 </div>
