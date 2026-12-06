@@ -1,0 +1,30 @@
+[2026-12-06 15:32:58 UTC] iverilog '-Wall' '-g2012' design.sv testbench.sv  && unbuffer vvp a.out  
+VCD info: dumpfile dump.vcd opened for output.
+==============================================================
+ Controller verification : out = ~reset & enable & a & b
+==============================================================
+ Case | reset | enable | input_a | input_b | out | exp  | Result
+--------------------------------------------------------------
+  T01 |   0   |   0    |    0    |    0    |  0  |  0   | PASS
+  T02 |   0   |   0    |    0    |    1    |  0  |  0   | PASS
+  T03 |   0   |   0    |    1    |    0    |  0  |  0   | PASS
+  T04 |   0   |   0    |    1    |    1    |  0  |  0   | PASS
+  T05 |   0   |   1    |    0    |    0    |  0  |  0   | PASS
+  T06 |   0   |   1    |    0    |    1    |  0  |  0   | PASS
+  T07 |   0   |   1    |    1    |    0    |  0  |  0   | PASS
+  T08 |   0   |   1    |    1    |    1    |  1  |  1   | PASS
+  T09 |   1   |   0    |    0    |    0    |  0  |  0   | PASS
+  T10 |   1   |   0    |    0    |    1    |  0  |  0   | PASS
+  T11 |   1   |   0    |    1    |    0    |  0  |  0   | PASS
+  T12 |   1   |   0    |    1    |    1    |  0  |  0   | PASS
+  T13 |   1   |   1    |    0    |    0    |  0  |  0   | PASS
+  T14 |   1   |   1    |    0    |    1    |  0  |  0   | PASS
+  T15 |   1   |   1    |    1    |    0    |  0  |  0   | PASS
+  T16 |   1   |   1    |    1    |    1    |  0  |  0   | PASS
+--------------------------------------------------------------
+SUMMARY: 16 of 16 combinations passed
+testbench.sv:68: $finish called at 170000 (1ps)
+Finding VCD file...
+./dump.vcd
+[2026-12-06 15:32:58 UTC] Opening EPWave...
+Done
