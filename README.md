@@ -4,10 +4,10 @@
 
 <br/>
 
-
 <b>A four-input digital controller taken step by step from logic specification to Verilog RTL to simulation-based verification, with every stage documented, validated and reproducible.</b>
 
 <br/><br/>
+
 <img src="https://img.shields.io/badge/HDL-VERILOG-FF3B4E?labelColor=111827&style=for-the-badge" alt="HDL Verilog"/>
 <img src="https://img.shields.io/badge/DOMAIN-DIGITAL_VLSI-FF3B4E?labelColor=111827&style=for-the-badge" alt="Domain Digital VLSI"/>
 <img src="https://img.shields.io/badge/SCRIPTING-PYTHON_3-FF3B4E?labelColor=111827&style=for-the-badge" alt="Scripting Python 3"/>
@@ -40,13 +40,14 @@ All data in the project is synthetic. No credentials, personal information or pr
 |---|---|
 | Design | Four-input combinational controller |
 | Inputs | `reset`, `enable`, `input_a`, `input_b` (1 bit each) |
-| Output | `output` (1 bit) |
+| Output | `out` (1 bit). The specification calls it `output`; that is a reserved Verilog keyword, so the port is `out` |
 | Function | `output = (NOT reset) AND enable AND input_a AND input_b` |
 | Input space | 16 combinations, all covered exactly once |
 | Minterms with output = 1 | m(7) only |
 | Reset | Active-high, highest priority |
 | Specification validation | 5 of 5 cases passed |
-| Language | Verilog HDL (RTL stage planned), Python 3 (specification stage) |
+| RTL verification | 16 of 16 input combinations passed, 0 mismatches |
+| Language | Verilog HDL (RTL and verification stages), Python 3 (specification stage) |
 | License | MIT |
 
 ### Project status
@@ -54,8 +55,8 @@ All data in the project is synthetic. No credentials, personal information or pr
 | Stage | Folder | Status | What it contains |
 |---|---|---|---|
 | Logic specification | [specification](specification/) | Complete | Truth table, Boolean derivation, Karnaugh map, clock and reset assumptions, validation evidence, reproducible scripts |
-| Verilog RTL | [rtl](rtl/) | Planned | Synthesizable Verilog module that implements the specified function |
-| Verification | [verification](verification/) | Planned | Self-checking testbench, simulation results and pass or fail report |
+| Verilog RTL | [rtl](rtl/) | Complete | Synthesizable Verilog module (`controller.v`) that implements the specified function |
+| Verification | [verification](verification/) | Complete | Self-checking testbench, simulation log and waveform, 16 of 16 combinations passed |
 
 Nothing is marked complete until its evidence is in the repository.
 
@@ -100,7 +101,7 @@ Each stage takes the previous stage as its reference:
   validation evidence                               16 combinations
         |                         |                        |
         v                         v                        v
-   complete                   planned                  planned
+   complete                   complete                 complete
 ```
 
 ## Functional Description
@@ -119,7 +120,7 @@ Each stage takes the previous stage as its reference:
 | `enable` | Input | 1 bit | Gates the function: output is 0 whenever enable is 0 |
 | `input_a` | Input | 1 bit | Data input a |
 | `input_b` | Input | 1 bit | Data input b |
-| `output` | Output | 1 bit | 1 only when reset = 0, enable = 1, input_a = 1 and input_b = 1 |
+| `out` | Output | 1 bit | 1 only when reset = 0, enable = 1, input_a = 1 and input_b = 1 (called `output` in the specification) |
 
 ## How It Works
 
@@ -171,10 +172,15 @@ digital-controller-rtl-to-verification/
 |   |-- src/                   reference model and scripts
 |   |-- templates/
 |   `-- validation/            results and evidence
-|-- rtl/                       stage 2: Verilog RTL (planned)
-|   `-- README.md
-`-- verification/              stage 3: testbench and simulation (planned)
-    `-- README.md
+|-- rtl/                       stage 2: Verilog RTL (complete)
+|   |-- README.md
+|   `-- controller.v
+`-- verification/              stage 3: testbench and simulation (complete)
+    |-- README.md
+    |-- tb_controller.v
+    |-- run_sim.sh
+    |-- simulation.log
+    `-- waveform.png
 ```
 
 ## Verification
@@ -186,7 +192,17 @@ digital-controller-rtl-to-verification/
 | Validation cases | 5 of 5 passed: normal, missing input, constraint violation, reset priority, full regression |
 | Evidence | `specification/validation/validation-results.csv` and `validation/evidence/validation-run.log` |
 
-RTL verification is planned: a self-checking testbench will apply all 16 combinations to the Verilog module, compare each output with the truth table and report pass or fail, with a simulation log and waveform stored in [verification](verification/). Synthesis is not part of the current scope.
+### RTL verification
+
+| Item | Result |
+|---|---|
+| Testbench | Self-checking, applies all 16 combinations and compares `out` with the truth table |
+| Result | 16 of 16 combinations passed, 0 mismatches |
+| Output = 1 | Only for `reset=0 enable=1 input_a=1 input_b=1` (T08) |
+| Simulator | Icarus Verilog 12.0 (EDA Playground) |
+| Evidence | `verification/simulation.log` and `verification/waveform.png` |
+
+The run can be reproduced from the steps in [verification](verification/). Synthesis is not part of the current scope.
 
 ## Applications
 
@@ -206,16 +222,14 @@ The same reset, enable and data-condition pattern appears in:
 | Boolean algebra and Karnaugh map | Deriving and minimising the function | Specification |
 | Markdown and SVG | Documentation and graphics | All |
 | Git and GitHub | Version control and publishing | All |
-| Verilog HDL | RTL implementation | RTL (planned) |
-| Testbench and waveform simulation | Verifying RTL against the truth table | Verification (planned) |
-
-Tools listed as planned are not yet used in this repository.
+| Verilog HDL | RTL implementation | RTL |
+| Icarus Verilog and EDA Playground | Self-checking testbench, simulation log and waveform | Verification |
 
 ## Roadmap
 
 1. Specification: truth table, assumptions and validation. **Complete.**
-2. RTL: Verilog module with a documented port list, reset behaviour and coding choices.
-3. Verification: self-checking testbench that reads the 16-row truth table, applies every combination and reports pass or fail, with simulation results and waveforms.
+2. RTL: Verilog module with a documented port list, reset behaviour and coding choices. **Complete.**
+3. Verification: self-checking testbench that applies every combination of the 16-row truth table and reports pass or fail, with simulation log and waveform. **Complete.**
 4. Optional extensions: assertions for reset priority and enable gating, a registered-output variant, a parameterised N-input version.
 
 ## FAQ
