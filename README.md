@@ -7,7 +7,6 @@
 <b>A four-input digital controller taken step by step from logic specification to Verilog RTL to simulation-based verification, with every stage documented, validated and reproducible.</b>
 
 <br/><br/>
-
 <img src="https://img.shields.io/badge/HDL-VERILOG-FF3B4E?labelColor=111827&style=for-the-badge" alt="HDL Verilog"/>
 <img src="https://img.shields.io/badge/DOMAIN-DIGITAL_VLSI-FF3B4E?labelColor=111827&style=for-the-badge" alt="Domain Digital VLSI"/>
 <img src="https://img.shields.io/badge/SCRIPTING-PYTHON_3-FF3B4E?labelColor=111827&style=for-the-badge" alt="Scripting Python 3"/>
