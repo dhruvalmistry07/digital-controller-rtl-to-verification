@@ -56,7 +56,10 @@ output = (NOT reset) AND enable AND input_a AND input_b
 
 ## Steps to reproduce (EDA Playground)
 
-1. Open the saved playground at <https://www.edaplayground.com/x/dQc8> (or open <https://www.edaplayground.com> and build it by hand with steps 2 to 5). The playground holds `controller.v` as the design and `tb_validation.v` as the testbench.
+1. Open a saved playground (or open <https://www.edaplayground.com> and build it by hand with steps 2 to 5):
+   - Task 1, all 16 input combinations (`tb_controller.v`): <https://www.edaplayground.com/x/b7mE>
+   - Task 02, validation cases T01 to T04 (`tb_validation.v`): <https://www.edaplayground.com/x/dQc8>
+   Each playground holds `controller.v` as the design and its own testbench.
 2. Under **Tools & Simulators**, choose **Icarus Verilog 12.0**. In the compile options box, enter `-Wall -g2012`. Tick **Open EPWave after run**.
 3. Paste the full text of `rtl/controller.v` into the **design** pane (right side).
 4. Paste the full text of `verification/tb_controller.v` into the **testbench** pane (left side) and press **Run**.
@@ -108,7 +111,9 @@ controller.v               (Verilog implementation of the function)
 
 ### Observed results
 
-Run on EDA Playground: <https://www.edaplayground.com/x/dQc8>
+Run on EDA Playground (validation cases, Task 02): <https://www.edaplayground.com/x/dQc8>
+
+The 16-combination run (Task 1) is at <https://www.edaplayground.com/x/b7mE>.
 
 Copied from `verification/tb_validation.log` (EDA Playground, Icarus Verilog 12.0,
 `iverilog -Wall -g2012 design.sv testbench.sv`, run on 2026-12-08 05:11 UTC):
@@ -119,6 +124,10 @@ Copied from `verification/tb_validation.log` (EDA Playground, Icarus Verilog 12.
 | T02 | Missing input (`z`) | `x` | `x` | PASS |
 | T03 | Constraint violation (`x`) | `x` | `x` | PASS |
 | T04 | Reset priority | `0` | `0` | PASS |
+
+![EPWave waveform of tb_validation.v](../verification/waveform_validation.png)
+
+Waveform of the same run (`verification/waveform_validation.png`): `out` is high in T01, unknown (`x`) in T02 and T03, and 0 in T04 when `reset` goes high at 30 ns.
 
 The log ends with `SUMMARY: 4 of 4 validation cases passed`. A case is marked
 PASS only when the observed value in the log equals the expected value,
