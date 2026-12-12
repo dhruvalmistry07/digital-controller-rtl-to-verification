@@ -6,8 +6,8 @@ Status: **complete.** The testbench passes for all 16 input combinations, and th
 
 This stage verifies the RTL from [../rtl](../rtl/) against the truth table from [../specification](../specification/). It has two testbenches:
 
-- `tb_controller.v` applies all 16 truth-table rows (Task 1 result).
-- `tb_validation.v` applies four validation cases, including a missing input and an invalid input (Task 02 result). All data is synthetic.
+- `tb_controller.v` applies all 16 truth-table rows.
+- `tb_validation.v` applies four validation cases, including a missing input and an invalid input. All data is synthetic.
 
 ## Result
 
@@ -33,6 +33,8 @@ This stage verifies the RTL from [../rtl](../rtl/) against the truth table from 
 | `tb_validation.log` | Log copied from the EDA Playground run of `tb_validation.v` |
 | `waveform_validation.png` | EPWave screenshot of the `tb_validation.v` run |
 | `validation-results.csv` | Validation table: `test_id,test_case,expected,observed,pass_fail,evidence` |
+| `Simulation_Report.pdf` | Simulation report: timing assumptions, waveforms, validation results and limitations (PDF) |
+| `simulation-report.md` | Same report in Markdown |
 
 The waveform shows `out` high only from 70 ns to 80 ns (T08) and low in every other case. `errors` stays at 0 for the whole run.
 
@@ -80,7 +82,7 @@ bash run_sim.sh
 gtkwave dump.vcd
 ```
 
-`run_sim.sh` runs `tb_controller.v`. To run the validation testbench locally, use `iverilog -Wall -g2012 -o sim ../rtl/controller.v tb_validation.v` and `vvp sim` (not run by the author for this submission; the validation run above was done on EDA Playground). Both testbenches write `dump.vcd`, so run them one after the other and rename the file if you want to keep both.
+`run_sim.sh` runs `tb_controller.v`. To run the validation testbench locally, use `iverilog -Wall -g2012 -o sim ../rtl/controller.v tb_validation.v` and `vvp sim` (the validation run documented above was done on EDA Playground). Both testbenches write `dump.vcd`, so run them one after the other and rename the file if you want to keep both.
 
 ## Acceptance
 
