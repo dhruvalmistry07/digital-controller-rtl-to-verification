@@ -2,7 +2,7 @@
 
 Status: **complete.** The module is in [controller.v](controller.v) and passes the verification stage for all 16 input combinations. It also passes the four validation cases T01 to T04 (see [Validation cases](#validation-cases)).
 
-Task 02 (Write Verilog), SWYNEX Technologies VLSI Design Internship. All data used in this project is synthetic (a fictional practice case).
+All data used in this project is synthetic (a fictional practice case).
 
 ## Scope
 
@@ -29,13 +29,13 @@ output = (NOT reset) AND enable AND input_a AND input_b
 - Purely combinational: one continuous assignment, no clock and no internal state.
 - The specification calls the output `output`. That word is a reserved keyword in Verilog, so the port is named `out`.
 - Reset is active-high and takes priority over every other input.
-- Only synthesizable constructs are used (`assign` with bitwise operators). Synthesis itself was not run for this submission.
+- Only synthesizable constructs are used (`assign` with bitwise operators). Synthesis itself was not run in this repository.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `rtl/controller.v` | The design (this task's Verilog source). |
+| `rtl/controller.v` | The design (Verilog source). |
 | `verification/tb_controller.v` | Self-checking testbench: all 16 input combinations from the truth table. |
 | `verification/tb_validation.v` | Validation testbench: normal, missing input, constraint violation and reset priority cases. |
 | `specification/data/original/practice-data.csv` | Original supplied input (16 records, 6 fields). Not edited. |
@@ -57,8 +57,8 @@ output = (NOT reset) AND enable AND input_a AND input_b
 ## Steps to reproduce (EDA Playground)
 
 1. Open a saved playground (or open <https://www.edaplayground.com> and build it by hand with steps 2 to 5):
-   - Task 1, all 16 input combinations (`tb_controller.v`): <https://www.edaplayground.com/x/b7mE>
-   - Task 02, validation cases T01 to T04 (`tb_validation.v`): <https://www.edaplayground.com/x/dQc8>
+   - All 16 input combinations (`tb_controller.v`): <https://www.edaplayground.com/x/b7mE>
+   - Validation cases T01 to T04 (`tb_validation.v`): <https://www.edaplayground.com/x/dQc8>
    Each playground holds `controller.v` as the design and its own testbench.
 2. Under **Tools & Simulators**, choose **Icarus Verilog 12.0**. In the compile options box, enter `-Wall -g2012`. Tick **Open EPWave after run**.
 3. Paste the full text of `rtl/controller.v` into the **design** pane (right side).
@@ -69,7 +69,7 @@ output = (NOT reset) AND enable AND input_a AND input_b
 6. Copy the Log text into a file (for example `verification/tb_validation.log`) and take a screenshot of the EPWave window (`verification/waveform_validation.png`).
 7. Fill `verification/validation-results.csv` using only the values that appear in the Log.
 
-Local alternative (the same commands, not run by the author for this submission):
+Local alternative (the same commands; the runs documented here were done on EDA Playground):
 
 ```bash
 iverilog -Wall -g2012 -o sim rtl/controller.v verification/tb_validation.v
@@ -111,9 +111,9 @@ controller.v               (Verilog implementation of the function)
 
 ### Observed results
 
-Run on EDA Playground (validation cases, Task 02): <https://www.edaplayground.com/x/dQc8>
+Run on EDA Playground (validation cases): <https://www.edaplayground.com/x/dQc8>
 
-The 16-combination run (Task 1) is at <https://www.edaplayground.com/x/b7mE>.
+The 16-combination run is at <https://www.edaplayground.com/x/b7mE>.
 
 Copied from `verification/tb_validation.log` (EDA Playground, Icarus Verilog 12.0,
 `iverilog -Wall -g2012 design.sv testbench.sv`, run on 2026-12-08 05:11 UTC):
@@ -146,7 +146,7 @@ compared with `===`. The same values, with the evidence for each case, are in
 
 ## Limitations
 
-- The ports are 1 bit wide, so the value `2` used as an out-of-range input in Task 1 cannot be applied to this module. Out-of-range input is tested here with `x` instead.
+- The ports are 1 bit wide, so the value `2` used as an out-of-range input in the specification stage cannot be applied to this module. Out-of-range input is tested here with `x` instead.
 - A missing input is modeled as `z` and an invalid value as `x`. These values exist only in simulation. Real hardware does not have `z` or `x` inputs on a plain logic gate, so these tests check how the Verilog model behaves, not how silicon behaves.
 - The module does not detect or flag an invalid input. When an input is `z` or `x`, `out` becomes `x` unless the result is already decided by another input (for example `reset = 1` forces `out = 0`).
 - The design is combinational and has no timing, no clock and no delay model. Timing checks are out of scope.
