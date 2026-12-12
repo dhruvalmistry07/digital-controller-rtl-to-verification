@@ -1,0 +1,17 @@
+[2026-12-12 14:25:07 UTC] iverilog '-Wall' '-g2012' design.sv testbench.sv  && unbuffer vvp a.out  
+VCD info: dumpfile dump.vcd opened for output.
+==============================================================
+ tb_validation : controller validation cases (synthetic data)
+ out = (~reset) & enable & input_a & input_b
+==============================================================
+ ID   Case                  reset enable input_a input_b | expected observed | result
+--------------------------------------------------------------
+ T01  Normal input            0     1      1       1     |    1        1     | PASS
+ T02  Missing input (z)       0     1      1       z     |    x        x     | PASS
+ T03  Constraint violation    0     1      x       1     |    x        x     | PASS
+ T04  Reset priority          1     1      1       1     |    0        0     | PASS
+--------------------------------------------------------------
+SUMMARY: 4 of 4 validation cases passed
+==============================================================
+testbench.sv:76: $finish called at 40000 (1ps)
+Done
