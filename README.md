@@ -4,6 +4,10 @@
 
 <br/>
 
+<br/>
+
+<br/>
+
 <b>A four-input digital controller taken step by step from logic specification to Verilog RTL to simulation-based verification, with every stage documented, validated and reproducible.</b>
 
 <br/><br/>
@@ -178,9 +182,15 @@ digital-controller-rtl-to-verification/
 `-- verification/              stage 3: testbench and simulation (complete)
     |-- README.md
     |-- tb_controller.v
+    |-- tb_validation.v
     |-- run_sim.sh
     |-- simulation.log
-    `-- waveform.png
+    |-- tb_validation.log
+    |-- validation-results.csv
+    |-- waveform.png
+    |-- waveform_validation.png
+    |-- Simulation_Report.pdf
+    `-- simulation-report.md
 ```
 
 ## Verification
@@ -200,7 +210,7 @@ digital-controller-rtl-to-verification/
 | Result | 16 of 16 combinations passed, 0 mismatches |
 | Output = 1 | Only for `reset=0 enable=1 input_a=1 input_b=1` (T08) |
 | Simulator | Icarus Verilog 12.0 (EDA Playground) |
-| Evidence | `verification/simulation.log` and `verification/waveform.png` |
+| Evidence | `verification/simulation.log`, `verification/waveform.png` and the full [simulation report](verification/Simulation_Report.pdf) |
 
 The run can be reproduced from the steps in [verification](verification/). Synthesis is not part of the current scope.
 
